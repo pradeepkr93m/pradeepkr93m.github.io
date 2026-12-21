@@ -16,6 +16,7 @@ const toDate = (ym?: string) => (ym ? new Date(`${ym}-01T00:00:00`) : new Date()
 const monthsBetween = (a: Date, b: Date) =>
   (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()) + 1;
 const yearsSince = (ym: string) => monthsBetween(toDate(ym), new Date()) / 12;
+const yearsLabel = (ym: string) => (Math.floor(yearsSince(ym) * 10) / 10).toFixed(1);
 const fmtMonth = (ym?: string) =>
   ym ? toDate(ym).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Present";
 const fmtDuration = (start: string, end?: string) => {
@@ -150,7 +151,6 @@ function Nav() {
 }
 
 function Hero() {
-  const years = yearsSince(profile.careerStart);
   const items = [
     <p key="badge" className="badge">
       <span className="pulse" /> Currently Payment Lead at Datman · {profile.location}
@@ -162,8 +162,8 @@ function Hero() {
       <RotatingTitle />
     </h3>,
     <p key="copy" className="hero-copy">
-      {Math.floor(years * 2) / 2}+ years building enterprise web and mobile software, the last{" "}
-      {Math.floor(yearsSince(profile.paymentsStart))}+ in payments: gateways, checkout and PSP integrations that move real
+      {yearsLabel(profile.careerStart)}+ years building enterprise web and mobile software, the last{" "}
+      {yearsLabel(profile.paymentsStart)}+ in payments: gateways, checkout and PSP integrations that move real
       money reliably.
     </p>,
     <div key="cta" className="cta">
@@ -335,7 +335,7 @@ function Experience() {
     <Section
       id="experience"
       kicker="02 · Experience"
-      title={`${Math.floor(yearsSince(profile.careerStart) * 2) / 2}+ years across Datman, Honeywell & Infosys`}
+      title={`${yearsLabel(profile.careerStart)}+ years across Datman, Honeywell & Infosys`}
     >
       <ol className="timeline" ref={ref}>
         <motion.span className="tl-line" style={{ scaleY }} />
