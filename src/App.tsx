@@ -152,21 +152,21 @@ function Nav() {
 function Hero() {
   const years = yearsSince(profile.careerStart);
   const items = [
-    <p className="badge">
+    <p key="badge" className="badge">
       <span className="pulse" /> Currently Payment Lead at Datman · {profile.location}
     </p>,
-    <h1>
+    <h1 key="name">
       Hi, I'm <span className="gradient-text">{profile.name}</span>
     </h1>,
-    <h3 className="hero-sub">
+    <h3 key="title" className="hero-sub">
       <RotatingTitle />
     </h3>,
-    <p className="hero-copy">
+    <p key="copy" className="hero-copy">
       {Math.floor(years * 2) / 2}+ years building enterprise web and mobile software, the last{" "}
       {Math.floor(yearsSince(profile.paymentsStart))}+ in payments: gateways, checkout and PSP integrations that move real
       money reliably.
     </p>,
-    <div className="cta">
+    <div key="cta" className="cta">
       <a className="btn btn-primary" href="#experience">
         View my work
       </a>
@@ -248,8 +248,9 @@ function About() {
         <Reveal>
           <p className="lead">{profile.about}</p>
           <p className="muted">
-            Day to day I use <strong>Claude Code</strong> for agentic development, and I have written my own Claude Code
-            skills and hooks.
+            I have used <strong>Claude Code</strong> daily for 2+ years. I maintain my team's Claude Code setup (CLAUDE.md,
+            agents, commands and skills), write my own skills and hooks, and review AI-generated code both manually and with
+            AI review agents.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
@@ -334,7 +335,7 @@ function Experience() {
     <Section
       id="experience"
       kicker="02 · Experience"
-      title={`${Math.floor(yearsSince(profile.careerStart))}+ years across Datman, Honeywell & Infosys`}
+      title={`${Math.floor(yearsSince(profile.careerStart) * 2) / 2}+ years across Datman, Honeywell & Infosys`}
     >
       <ol className="timeline" ref={ref}>
         <motion.span className="tl-line" style={{ scaleY }} />
