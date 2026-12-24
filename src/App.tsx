@@ -9,7 +9,7 @@ import {
   animate,
   AnimatePresence,
 } from "framer-motion";
-import { profile, experience, skills, awards, education, type Role } from "./data/profile";
+import { profile, experience, projects, skills, awards, education, languages, type Role } from "./data/profile";
 
 /* ---------- date helpers: everything auto-increases from today's date ---------- */
 const toDate = (ym?: string) => (ym ? new Date(`${ym}-01T00:00:00`) : new Date());
@@ -27,7 +27,7 @@ const fmtDuration = (start: string, end?: string) => {
 };
 
 /* ---------- small building blocks ---------- */
-function Counter({ to, decimals = 0, suffix = "" }: { to: number; decimals?: number; suffix?: string }) {
+function Counter({ to, decimals = 0, prefix = "", suffix = "" }: { to: number; decimals?: number; prefix?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const [val, setVal] = useState(0);
@@ -38,6 +38,7 @@ function Counter({ to, decimals = 0, suffix = "" }: { to: number; decimals?: num
   }, [inView, to]);
   return (
     <span ref={ref}>
+      {prefix}
       {val.toFixed(decimals)}
       {suffix}
     </span>
@@ -120,7 +121,7 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
 }
 
 /* ---------- sections ---------- */
-const NAV = ["about", "experience", "skills", "awards", "contact"];
+const NAV = ["about", "experience", "projects", "skills", "awards", "contact"];
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -215,7 +216,7 @@ function Hero() {
 }
 
 function Stats() {
-  const live = [
+  const live: { value: number; prefix?: string; decimals: number; suffix: string; label: string }[] = [
     { value: yearsSince(profile.careerStart), decimals: 1, suffix: "+", label: "Years in software" },
     { value: yearsSince(profile.paymentsStart), decimals: 1, suffix: "+", label: "Years in payments" },
     { value: yearsSince(profile.leadershipStart), decimals: 1, suffix: "+", label: "Years leading teams" },
@@ -230,6 +231,7 @@ function Stats() {
               <Counter
                 to={Math.floor(s.value * 10 ** s.decimals) / 10 ** s.decimals}
                 decimals={s.decimals}
+                prefix={s.prefix}
                 suffix={s.suffix}
               />
             </div>
@@ -248,9 +250,8 @@ function About() {
         <Reveal>
           <p className="lead">{profile.about}</p>
           <p className="muted">
-            I have used <strong>Claude Code</strong> daily for 2+ years. I maintain my team's Claude Code setup (CLAUDE.md,
-            agents, commands and skills), write my own skills and hooks, and review AI-generated code both manually and with
-            AI review agents.
+            I use <strong>Claude Code</strong> daily. I maintain my team's Claude Code setup (CLAUDE.md, agents, commands and
+            skills), write my own skills and hooks, and review AI-generated code both manually and with AI review agents.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
@@ -260,6 +261,8 @@ function About() {
             <p className="muted">
               {education.school} · {education.period}
             </p>
+            <p className="kicker edu-next">Languages</p>
+            <p className="edu-lang">{languages}</p>
           </div>
         </Reveal>
       </div>
@@ -347,10 +350,47 @@ function Experience() {
   );
 }
 
+function Projects() {
+  return (
+    <Section id="projects" kicker="03 · Projects" title="Side projects, built in public">
+      <Reveal>
+        <p className="muted projects-intro">
+          Personal projects, built from scratch with <strong>Claude Code</strong> using test modes and synthetic data. Every repo
+          has tests and CI.
+        </p>
+      </Reveal>
+      <div className="project-grid">
+        {projects.map((p, i) => (
+          <div key={p.repo} className={p.wide ? "project-cell project-cell--wide" : "project-cell"}>
+            <Reveal delay={(i % 3) * 0.08}>
+              <a className="project-link" href={`${profile.github}/${p.repo}`} target="_blank" rel="noreferrer">
+                <TiltCard className="project-card">
+                  <h3>
+                    {p.name} <span aria-hidden>↗</span>
+                  </h3>
+                  <p className="muted">{p.blurb}</p>
+                  <p className="project-proof">{p.proof}</p>
+                  <div className="chips">
+                    {p.tech.map((t) => (
+                      <span key={t} className="chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </TiltCard>
+              </a>
+            </Reveal>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 function Skills() {
   const flat = skills.flatMap((s) => s.items);
   return (
-    <Section id="skills" kicker="03 · Skills" title="What I work with">
+    <Section id="skills" kicker="04 · Skills" title="What I work with">
       <div className="marquee" aria-hidden>
         <div className="marquee-track">
           {[...flat, ...flat].map((s, i) => (
@@ -393,7 +433,7 @@ function Skills() {
 
 function Awards() {
   return (
-    <Section id="awards" kicker="04 · Recognition" title="Awards">
+    <Section id="awards" kicker="05 · Recognition" title="Awards">
       <div className="awards">
         {awards.map((a, i) => (
           <Reveal key={a.title} delay={i * 0.07}>
@@ -418,7 +458,7 @@ function Awards() {
 
 function Contact() {
   return (
-    <Section id="contact" kicker="05 · Contact" title="Let's build something reliable">
+    <Section id="contact" kicker="06 · Contact" title="Let's build something reliable">
       <Reveal>
         <div className="contact card">
           <p className="lead">
@@ -453,6 +493,7 @@ export default function App() {
       <main>
         <About />
         <Experience />
+        <Projects />
         <Skills />
         <Awards />
         <Contact />

@@ -12,6 +12,8 @@ export type Role = {
   tech?: string[];
 };
 
+type Stat = { value: number; prefix?: string; suffix: string; label: string };
+
 export const profile = {
   name: "Pradeep Kumar",
   headline: "Payment Lead · Full Stack Engineer · Fintech",
@@ -31,12 +33,15 @@ export const profile = {
   paymentsStart: "2022-05",
   leadershipStart: "2022-05",
   about:
-    "I lead the payments engineering team at Datman, building payment gateway and checkout products on the MERN stack and AWS while still writing production code. I own integrations with Adyen, Checkout.com, Stripe, Authorize.net and Cardstream, with Spreedly for orchestration. I deliver card, Apple Pay, Google Pay and Pay by Bank app flows end to end, and run payment operations for merchant clients at a payment success rate of more than 96%. Before fintech I built enterprise platforms at Honeywell and at Infosys for clients such as Telstra.",
+    "I design payment systems and lead the payments engineering team at Datman while still writing production code. I designed and built new integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to 60M+ transactions a month. The systems I build serve 6 countries. Before fintech I built enterprise platforms at Honeywell and at Infosys for clients such as Telstra.",
   staticStats: [
-    { value: 5, suffix: "", label: "PSPs integrated" },
-    { value: 96, suffix: "%+", label: "Payment success rate" },
+    { value: 60, suffix: "M+", label: "Transactions a month on new integrations" },
+    { value: 96, prefix: "~", suffix: "%", label: "Success rate on new integrations" },
+    { value: 50, suffix: "K+", label: "Merchant accounts on split payments" },
+    { value: 6, suffix: "", label: "Payment gateways worked with" },
+    { value: 6, suffix: "", label: "Countries served" },
     { value: 100, suffix: "+", label: "Client incidents resolved" },
-  ],
+  ] as Stat[],
 };
 
 export const experience: Role[] = [
@@ -45,20 +50,20 @@ export const experience: Role[] = [
     company: "Datman",
     location: "Bengaluru",
     start: "2024-05",
-    summary: "Leading a team of 5 engineers delivering payment gateway products on a MERN stack hosted on AWS, owning technical design, code reviews, sprint planning and releases.",
+    summary: "Designing Datman's payment systems and leading the team that builds them, on a MERN stack hosted on AWS.",
     highlights: [
-      "Own PSP integrations across Adyen, Checkout.com, Stripe, Authorize.net and Cardstream, with Spreedly for payment orchestration.",
-      "Handle Adyen and Checkout.com webhooks for payment events, with idempotency and retries.",
-      "Deliver card payments, Apple Pay, Google Pay and gift card payment flows from API design through release.",
-      "For the Datman V2 checkout, built the Pay by Bank app (PBBA) React Native component with a searchable bank selector powered by live issuer data.",
-      "Work on recurring payments (card-on-file with provider tokens, merchant-initiated transactions and Direct Debit) and on refunds, chargebacks and settlement.",
-      "Built automated T+1 reconciliation for Adyen, Cardstream and Checkout.com: a scheduled daily job that matches the previous day's PSP transactions against Datman's own records.",
-      "Own payment operations for merchant clients, with a payment success rate of more than 96%, and lead incident response: 100+ client-raised incidents resolved, including P1 and P2.",
-      "Built Node.js streaming and batch processing for large Adyen transaction CSV reports, keeping memory usage low.",
-      "Line-manage the team, including senior engineers: hiring, performance reviews, mentoring and coding standards.",
-      "Write API, design and architecture documentation, and maintain the team's Claude Code setup (CLAUDE.md, agents, commands, skills), with AI-generated code reviewed manually and by AI review agents.",
+      "Lead and line-manage 5 engineers, including senior engineers, across hiring, performance reviews and delivery.",
+      "Designed and built new payment integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to 60M+ transactions a month.",
+      "Raised the success rate of new integrations to close to 96%.",
+      "Built and optimized systems across 6 countries (UK, US, Canada, Australia, New Zealand and Ireland), improving reliability, performance and uptime, with observability through CloudWatch and Grafana.",
+      "Designed the multi-gateway payment system end to end, including Stripe and Authorize.net, with fraud checks (3D Secure, Adyen and Checkout.com risk rules), Redis caching and rate limiting, and idempotent webhooks with retries.",
+      "Designed the pre-auth lifecycle on Adyen (adjust, capture, void, refund) and the gift card solution, together handling 20K+ transactions a month.",
+      "Designed split payments on Adyen across 50K+ merchant accounts, and delivered card payments, Apple Pay, Google Pay and Pay by Bank app (PBBA) at checkout.",
+      "Automated daily T+1 reconciliation for Adyen, Cardstream and Checkout.com, matching webhooks, PSP reports and API data against internal records.",
+      "Lead payment incident response, working proactively with customers: 100+ client-raised incidents resolved, including P1 and P2.",
+      "Mentor engineers, set coding standards, write API, design and architecture documentation, and maintain the team's Claude Code setup (CLAUDE.md, agents, commands, skills), with AI-generated code reviewed manually and by AI review agents.",
     ],
-    tech: ["Node.js", "TypeScript", "React", "React Native", "MongoDB", "PostgreSQL", "AWS", "Adyen", "Checkout.com", "Stripe", "Spreedly", "Claude Code"],
+    tech: ["Node.js", "JavaScript", "React", "React Native", "PostgreSQL", "MongoDB", "Redis", "AWS", "Grafana", "Adyen", "Checkout.com", "Stripe", "Spreedly", "Claude Code"],
   },
   {
     title: "Lead Full Stack Developer",
@@ -106,38 +111,102 @@ export const experience: Role[] = [
     start: "2018-05",
     end: "2020-06",
     highlights: [
-      "CSBOSS (Telstra): built Node.js and Express.js APIs aggregating Azure and AWS usage and billing data for a cloud reseller portal.",
+      "CSBOSS (Telstra): built APIs with Node.js, Express.js and Java (Spring Boot), aggregating Azure and AWS usage and billing data for a cloud reseller portal.",
       "Smart Edge Orchestrator POC: built the major functionality of a Docker-based service orchestration UI; won 1st award at Open Networking Conference Asia 2019.",
-      "VNF onboarding automation (Telstra, INFA): developed UI modules and JSON REST APIs for communication service providers; recognised with the INSTA Award.",
+      "VNF onboarding automation (Telstra, INFA): developed UI modules and JSON REST APIs with Java for communication service providers; recognised with the INSTA Award.",
     ],
-    tech: ["React", "Node.js", "Express.js", "PostgreSQL", "Docker", "Jenkins"],
+    tech: ["React", "Node.js", "Express.js", "Java", "PostgreSQL", "Docker"],
+  },
+];
+
+export type Project = {
+  name: string;
+  repo: string;
+  blurb: string;
+  proof: string;
+  tech: string[];
+  wide?: boolean;
+};
+
+// Public repos only. Every figure in `proof` comes from the repo's own README or CI.
+export const projects: Project[] = [
+  {
+    name: "PayRoute",
+    repo: "payroute",
+    wide: true,
+    blurb: "Smart payment orchestration and routing engine: one API over Stripe, Adyen and Checkout.com, with rule-based routing, idempotency keys, and failover designed never to charge a customer twice.",
+    proof: "Runs end to end on a simulated PSP, no keys needed",
+    tech: ["TypeScript", "Fastify", "PostgreSQL", "Redis", "React"],
+  },
+  {
+    name: "ledger-recon",
+    repo: "ledger-recon",
+    blurb: "Double-entry ledger with rules enforced by the database, plus T+1 reconciliation that streams Stripe and Adyen settlement files.",
+    proof: "Reconciles 100,000 synthetic orders",
+    tech: ["TypeScript", "PostgreSQL", "Streaming CSV"],
+  },
+  {
+    name: "HookRelay",
+    repo: "hookrelay",
+    blurb: "Self-hosted webhook delivery: signed requests, retries with backoff, circuit breaker, dead-letter queue and replay.",
+    proof: "0 of 10,000 deliveries lost in chaos tests",
+    tech: ["TypeScript", "BullMQ", "Redis", "PostgreSQL"],
+  },
+  {
+    name: "event-modernization",
+    repo: "event-modernization",
+    blurb: "A synchronous order-to-notification chain rebuilt with a transactional outbox, Kafka and idempotent consumers, measured before and after.",
+    proof: "60 s outage: 40% of requests failed before, 0% after",
+    tech: ["TypeScript", "Kafka (Redpanda)", "OpenTelemetry", "Grafana"],
+  },
+  {
+    name: "tenant-gateway",
+    repo: "tenant-gateway",
+    blurb: "Multi-tenant API gateway: API keys and OAuth2, atomic rate limits and quotas, usage metering, and a shadow mode for safe rollout.",
+    proof: "About 0.5 ms p95 overhead at 2,000 req/s",
+    tech: ["TypeScript", "Fastify", "Redis (Lua)", "PostgreSQL RLS"],
+  },
+  {
+    name: "guarded-reviewer",
+    repo: "guarded-reviewer",
+    blurb: "AI pull-request reviewer and incident triage for payments code, built on the Claude API.",
+    proof: "Redacts card data and secrets, caps cost, never approves or merges",
+    tech: ["TypeScript", "Claude API", "GitHub Actions"],
+  },
+  {
+    name: "Razorpay integration",
+    repo: "razorpay-payment-integration",
+    wide: true,
+    blurb: "Cards, Google Pay, Apple Pay, UPI and subscriptions through Razorpay, with server-side orders, signature verification and idempotent webhooks.",
+    proof: "Test mode only: refuses to start with live keys",
+    tech: ["TypeScript", "Express", "React"],
   },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
   {
-    group: "Languages & Frameworks",
-    items: ["JavaScript (ES6+)", "TypeScript", "Node.js", "Express.js", "NestJS", "React (Hooks, Context API)", "React Native", "Redux", "Styled-Components", "REST APIs", "Microservices", "HTML5", "CSS3"],
+    group: "Payment Systems",
+    items: ["Payment gateway design", "Adyen", "Checkout.com", "Stripe", "Authorize.net", "Cardstream", "Spreedly", "Pre-auth (adjust, capture, void, refund)", "Split payments", "Fraud checks & 3D Secure", "Gift cards", "Card payments", "Apple Pay", "Google Pay", "Pay by Bank app (PBBA)", "Card-on-file & MIT", "Direct Debit", "Refunds, chargebacks & settlement", "T+1 reconciliation"],
   },
   {
-    group: "Payments & Fintech",
-    items: ["Adyen", "Checkout.com", "Stripe", "Authorize.net", "Cardstream", "Spreedly orchestration", "Card payments", "Apple Pay", "Google Pay", "Pay by Bank app (PBBA)", "Card-on-file & MIT", "Direct Debit", "Provider tokenization", "Webhooks, idempotency & retries", "Refunds, chargebacks & settlement", "T+1 reconciliation"],
+    group: "Architecture",
+    items: ["System design", "Distributed systems", "Microservices", "Event-driven architecture", "REST APIs", "Scalability", "High availability", "High-volume transaction processing", "Caching & rate limiting", "Webhooks, idempotency & retries"],
   },
   {
-    group: "Data",
-    items: ["MongoDB", "PostgreSQL", "MySQL", "Oracle", "Cosmos DB", "Streaming & batch processing"],
+    group: "Backend & Data",
+    items: ["Node.js", "TypeScript", "NestJS", "Express.js", "Python", "Java (Spring Boot)", "PostgreSQL", "MongoDB", "MySQL", "Oracle", "Redis"],
   },
   {
-    group: "Cloud & DevOps",
-    items: ["AWS", "Azure", "Docker", "OpenShift", "Jenkins", "Bamboo", "Octopus", "SonarQube"],
+    group: "Cloud, Monitoring & Quality",
+    items: ["AWS", "Azure", "Docker", "Kubernetes (OpenShift)", "Message queues", "CI/CD", "GitHub", "CloudWatch", "Grafana", "SonarQube", "Jest", "Cypress", "Postman"],
   },
   {
-    group: "Testing & Tools",
-    items: ["Jest", "Cypress", "Postman", "Git", "JIRA", "Power BI", "Claude Code (agents, commands, skills, hooks)"],
+    group: "Frontend",
+    items: ["React (Hooks, Context API)", "React Native", "Redux", "JavaScript (ES6+)", "Next.js (side projects)", "HTML5", "CSS3"],
   },
   {
-    group: "Leadership",
-    items: ["Line management (team of 5)", "Hiring", "Performance reviews", "Mentoring", "Technical design", "Architecture documentation", "Code reviews", "Agile / Scrum", "Incident response (P1/P2)", "Stakeholder management"],
+    group: "Leadership & AI",
+    items: ["Technical leadership", "Line management (team of 5)", "Hiring", "Performance reviews", "Mentoring", "Code reviews", "Architecture documentation", "Stakeholder management", "Agile / Scrum", "Claude Code", "GitHub Copilot", "ChatGPT"],
   },
 ];
 
@@ -154,3 +223,5 @@ export const education = {
   school: "Sharda University, Greater Noida",
   period: "2012-2016",
 };
+
+export const languages = "English (full professional proficiency), Hindi (native)";
