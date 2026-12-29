@@ -174,9 +174,15 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Claude API", "GitHub Actions"],
   },
   {
+    name: "devplatform",
+    repo: "devplatform",
+    blurb: "Small internal developer platform: one command creates a tested service with shared CI/CD workflows, a preview environment per pull request and a catalog entry.",
+    proof: "CI builds, scans and deploys a generated service on every push",
+    tech: ["TypeScript", "GitHub Actions", "Kubernetes", "Helm"],
+  },
+  {
     name: "Razorpay integration",
     repo: "razorpay-payment-integration",
-    wide: true,
     blurb: "Cards, Google Pay, Apple Pay, UPI and subscriptions through Razorpay, with server-side orders, signature verification and idempotent webhooks.",
     proof: "Test mode only: refuses to start with live keys",
     tech: ["TypeScript", "Express", "React"],

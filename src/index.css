@@ -133,12 +133,12 @@ main { position: relative; z-index: 1; }
 
 @media (max-width: 860px) {
   .skill-grid, .stats, .project-grid { grid-template-columns: 1fr 1fr; }
-  .project-cell--wide:last-child { grid-column: auto; }
+  .project-cell:last-child { grid-column: span 2; }
   .about { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .skill-grid, .stats, .project-grid { grid-template-columns: 1fr; }
-  .project-cell--wide { grid-column: auto; }
+  .project-cell--wide, .project-cell:last-child { grid-column: auto; }
   .nav-links { display: none; }
   .tl-meta { align-items: flex-start; }
 }
