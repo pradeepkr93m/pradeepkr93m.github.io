@@ -219,7 +219,7 @@ function Stats() {
   const live: { value: number; prefix?: string; decimals: number; suffix: string; label: string }[] = [
     { value: yearsSince(profile.careerStart), decimals: 1, suffix: "+", label: "Years in software" },
     { value: yearsSince(profile.paymentsStart), decimals: 1, suffix: "+", label: "Years in payments" },
-    { value: yearsSince(profile.leadershipStart), decimals: 1, suffix: "+", label: "Years leading teams" },
+    { value: yearsSince(profile.leadershipStart), decimals: 0, suffix: "+", label: "Years leading teams" },
   ];
   const all = [...live, ...profile.staticStats.map((s) => ({ ...s, decimals: 0 }))];
   return (
