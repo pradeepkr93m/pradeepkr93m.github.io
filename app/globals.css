@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ---------- Tailwind configuration (v4 keeps it in CSS) ---------- */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-base: var(--base);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-mint: var(--mint);
+  --color-lilac: var(--lilac);
+  --color-rose: var(--rose);
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* `text-base` would mean the background color here, so font sizes use text-[1rem] instead. */
+@theme {
+  --text-display: clamp(2.2rem, 1.45rem + 2.9vw, 3.85rem);
+  --text-display--line-height: 1.06;
+  --text-title: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
+  --text-title--line-height: 1.1;
+}
+
+/* ---------- Palette: banknote inks on petrol, or on cool security paper ---------- */
+:root {
+  color-scheme: dark;
+  --base: #0a2029;
+  --raised: #102c37;
+  --line: #25454f;
+  --ink: #eaf3f0;
+  --soft: #a3bbbd;
+  --mint: #86e3c6;
+  --lilac: #bcabf7;
+  --rose: #f7a1b4;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --base: #f1f6f4;
+  --raised: #ffffff;
+  --line: #cddad6;
+  --ink: #0a2630;
+  --soft: #45606a;
+  --mint: #0a6a58;
+  --lilac: #5a43b5;
+  --rose: #a62f57;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    background: var(--base);
+  }
+  body {
+    @apply bg-base font-sans text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+  p, li { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--mint); color: var(--base); }
+}
+
+/* Wide cut of the typeface, used only for headings and figures. */
+@utility wide {
+  font-variation-settings: "wdth" 114;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+@utility shell {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+/* ---------- Loading screen: first visit in a tab only, and never blocks content ---------- */
+.loader { display: none; }
+html[data-intro] .loader {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  place-items: center;
+  background: var(--base);
+  pointer-events: none;
+  animation: loader-out 0.3s ease 0.45s forwards;
+}
+.loader circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loader-draw 0.5s ease-out forwards;
+}
+@keyframes loader-draw { to { stroke-dashoffset: 0; } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Theme change ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html[data-intro] .loader { display: none; }
+  *, ::before, ::after, ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print, .loader { display: none !important; }
+}

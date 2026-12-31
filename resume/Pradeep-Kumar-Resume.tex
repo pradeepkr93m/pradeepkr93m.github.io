@@ -1,0 +1,205 @@
+%% Public web copy of the CV. Leaves out phone number, notice period and internal failure rates.
+%% Compile with: lualatex Pradeep-Kumar-Resume.tex
+%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Force the name and section headings to render in moderncv blue (color1).
+% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
+% copies (not aliases) the pre-scheme accent colour, so the name colours are
+% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
+% every name-style macro routes through, so this also works on moderncv 2.3.1
+% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+% Banking's awesome icon set renews \labelitemi as a FontAwesome circle whose
+% ToUnicode maps to U+1F7E4, so each bullet extracts as an emoji in the PDF
+% text layer that ATS parsers read. Use moderncv.cls's own text bullet instead.
+\renewcommand*{\labelitemi}{\strut\textcolor{color1}{\large\rmfamily\textbullet}}
+% \cventry sizes itself with \maincolumnwidth, which ignores the itemize indent
+% it is called from, so every entry overflowed the right margin by exactly 1em
+% (10.95pt at 11pt, an "Overfull \hbox" per entry). \linewidth is the width
+% actually available inside the item. Same definition as moderncvbodyiii.sty
+% otherwise; etoolbox (\ifboolexpr) is already loaded by moderncv.
+\makeatletter
+\renewcommand*{\cventry}[7][.25em]{%
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}%
+    \ifboolexpr{%
+      test {\ifstrempty{#4}}
+      and
+      test {\ifstrempty{#5}}}%
+      {}%
+      {{\bfseries #4} & {\bfseries #5}\\}%
+    {\itshape #3\ifstrempty{#6}{}{, #6}} & {\itshape #2}\\%
+  \end{tabular*}%
+  \ifx&#7&%
+  \else{\\%
+    \begin{minipage}{\linewidth}%
+      \small#7%
+    \end{minipage}}\fi%
+  \par\addvspace{#1}}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+% pdflatex fallback only (the documented engine is lualatex, which skips this
+% branch). Without T1 font encoding pdflatex builds accented letters with
+% \accent, and the PDF text layer stores them decomposed - `e` + U+0300 rather
+% than U+00E8 - so an ATS keyword match on "Genève" fails while the page looks
+% right. moderncv 2.5 loads T1 itself under pdflatex; 2.3.1 (Debian/Ubuntu apt)
+% does not. \ifpdftex comes from iftex, which every moderncv version loads.
+\ifpdftex\usepackage[T1]{fontenc}\fi
+% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
+% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
+% \usepackage{hyperref} clashes with the class's own
+% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
+% through \PassOptionsToPackage instead, which is what removes that clash.
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=color1,
+    filecolor=magenta,
+    urlcolor=color1,
+    pdftitle={Pradeep Kumar - CV},
+    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
+    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
+    % value here would win and open every CV in fullscreen presentation mode.
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+\usepackage{needspace}
+
+% personal data
+\name{Pradeep}{Kumar}
+\address{Bengaluru, Karnataka, India}{}{}
+\email{pradeepkr93m@gmail.com}
+% Print the URLs as visible text: a hyperlink's target URL is not in the PDF text layer, so an ATS sees only the link text.
+% All three URLs on one \small line without the scheme: moderncv's head box is 0.8\textwidth and cannot wrap inside \extrainfo, so at \normalsize this line overflows.
+\extrainfo{\small\urlstyle{same}\begin{tabular}[t]{@{}c@{}}\href{https://www.linkedin.com/in/pradeepkr93m}{\nolinkurl{linkedin.com/in/pradeepkr93m}}\hspace{0.6em}{\rmfamily\textbullet}\hspace{0.6em}\href{https://github.com/pradeepkr93m}{\nolinkurl{github.com/pradeepkr93m}}\hspace{0.6em}{\rmfamily\textbullet}\hspace{0.6em}\href{https://pradeepkr93m.github.io/}{\nolinkurl{pradeepkr93m.github.io}}\end{tabular}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     PROFILE STATEMENT
+% ============================================================
+
+\vspace{-18pt}
+\section{Professional Summary}
+\vspace{1pt}
+\small{Payments engineering lead with 8.7 years building backend and full stack systems, including 4+ years designing payment systems and leading engineers. As Payment Lead at Datman, designed and built new payment integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to 60M+ transactions a month. Raised new integrations to close to 96\% success. Leads 5 engineers while writing production code in Node.js, JavaScript and React.}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Technical Skills}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{Payment Systems:} payment gateway design, Adyen, Checkout.com, Stripe, Authorize.net, Cardstream, Spreedly, pre-auth (adjust, capture, void, refund), split payments, fraud checks, gift cards, card payments, Apple Pay, Google Pay, Pay by Bank app (PBBA), T+1 reconciliation
+\item \textbf{Architecture:} system design, distributed systems, microservices, event-driven architecture, REST APIs, scalability, high availability, high-volume transaction processing, caching and rate limiting
+\item \textbf{Backend \& Data:} Node.js, TypeScript, NestJS, Express.js, Python, Java (Spring Boot); PostgreSQL, MongoDB, MySQL, Oracle, Redis
+\item \textbf{Cloud, Monitoring \& Quality:} AWS, Azure, Docker, Kubernetes (OpenShift), Message queues, CI/CD, GitHub, Observability (CloudWatch, Grafana), SonarQube, Jest, Cypress, Postman
+\item \textbf{Frontend:} React (Hooks, Context API), React Native, Redux, JavaScript, Next.js (side projects), HTML5, CSS3
+\item \textbf{Leadership \& AI:} technical leadership, line management, hiring, performance reviews, mentoring, code reviews, architecture documentation, stakeholder management, Agile/Scrum; Claude Code, GitHub Copilot, ChatGPT
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+\section{Work Experience}
+\vspace{3pt}
+
+\noindent\cventry{May 2024 - Present}{Payment Lead}{Datman}{Bengaluru, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Lead and line-manage \textbf{5 engineers}, including senior engineers, across hiring, performance reviews and delivery.}
+    \item {Designed and built new payment integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to \textbf{60M+ transactions a month}.}
+    \item {Raised the success rate of new integrations to \textbf{close to 96\%}.}
+    \item {Built and optimized systems across \textbf{6 countries} (UK, US, Canada, Australia, New Zealand and Ireland), improving reliability, high availability, performance and uptime, with observability through CloudWatch and Grafana.}
+    \item {Designed the multi-gateway payment system end to end on a MERN stack hosted on AWS, including Stripe and Authorize.net, with fraud checks (3D Secure, Adyen and Checkout.com risk rules), Redis caching and rate limiting, and idempotent webhooks with retries to prevent duplicates.}
+    \item {Designed the pre-auth lifecycle on Adyen (adjust, capture, void, refund) and the gift card solution, together handling \textbf{20K+ transactions a month}.}
+    \item {Designed split payments on Adyen across \textbf{50K+ merchant accounts}, and delivered card payments, Apple Pay, Google Pay and Pay by Bank app (PBBA) at checkout.}
+    \item {Automated daily T+1 reconciliation for Adyen, Cardstream and Checkout.com, matching webhooks, PSP reports and API data against internal records.}
+    \item {Lead payment incident response, working proactively with customers; resolved \textbf{100+ client-raised incidents}, including P1 and P2.}
+    \item {Mentor engineers, set the team's coding standards, write API, design and architecture documentation, and maintain the team's Claude Code setup (CLAUDE.md, agents, commands, skills), with AI-generated code reviewed manually and by AI review agents.}
+\end{itemize}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\noindent\cventry{May 2022 - Apr 2024}{Lead Full Stack Developer}{Datman}{Bengaluru, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Built React and React Native front ends and Node.js APIs for payment gateway and checkout products.}
+    \item {Led the team day to day: task allocation, technical guidance, code reviews and delivery tracking.}
+    \item {Contributed to the first payment provider integrations and backend data processing, progressing to Payment Lead.}
+\end{itemize}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\noindent\cventry{Jun 2021 - May 2022}{Software Engineer II}{Honeywell Technologies}{Bengaluru, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Developed backend services and UI for Notify, the centralized notification platform for Honeywell Forge EPM application and component services.}
+    \item {Built REST APIs and microservices with NestJS, Express.js and PostgreSQL, integrated with Azure services (ACS, Storage Account, and Service Bus for asynchronous messaging).}
+    \item {Maintained quality through Jest unit tests, SonarQube and Black Duck scans, with Bamboo/Octopus CI/CD pipelines on OpenShift.}
+\end{itemize}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\noindent\cventry{Jul 2020 - Jun 2021}{Senior System Engineer}{Infosys}{Bengaluru, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Smart Video (Telstra): built React/Redux/TypeScript dashboards on Azure Functions and Cosmos DB for smart-camera analytics (parking, road traffic, utilization) with Power BI.}
+    \item {Return 2 Workplace: developed a workplace safety platform (React, Node.js, Express.js, Oracle) covering temperature screening, contact tracing and occupancy analytics.}
+    \item {Built reusable components and automated tests with Jest and Cypress.}
+\end{itemize}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\noindent\cventry{May 2018 - Jun 2020}{System Engineer}{Infosys}{Bengaluru, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {CSBOSS (Telstra): built APIs with Node.js, Express.js and Java (Spring Boot), aggregating Azure and AWS usage and billing data for a cloud reseller portal.}
+    \item {Won 1st award at Open Networking Conference Asia 2019 with the Smart Edge Orchestrator POC, building the major functionality of its Docker-based service orchestration UI.}
+    \item {Earned the INSTA Award for VNF onboarding automation (Telstra, INFA), developing UI modules and JSON REST APIs with Java for communication service providers.}
+\end{itemize}}
+
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
+\section{Education}
+\vspace{1pt}
+\needspace{5\baselineskip}
+\noindent\cventry{2012 - 2016}{B.Tech, Electronics and Communication Engineering}{Sharda University}{Greater Noida, India}{}{}
+
+% ============================================================
+%     LANGUAGES
+% ============================================================
+
+\section{Languages}
+\vspace{1pt}
+\begin{itemize}
+\item {English (full professional proficiency), Hindi (native).}
+\end{itemize}
+
+% ============================================================
+%     HONORS AND AWARDS
+% ============================================================
+
+\section{Honors and Awards}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{Outstanding Leadership Award} and \textbf{Coding Ninja Award}, Datman.}
+\item{\textbf{1st Award, Smart Edge Orchestrator}, Open Networking Conference Asia (2019).}
+\item{\textbf{INSTA Award} (INFA and VOA projects) and \textbf{High Performer trainee}, Infosys.}
+\end{itemize}
+
+\end{document}

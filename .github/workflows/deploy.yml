@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: "0 3 1 * *" # monthly rebuild (counters are computed in the browser anyway)
+    - cron: "0 3 1 * *" # monthly rebuild (the browser also corrects the year counters)
   workflow_dispatch:
 
 permissions:
@@ -23,13 +23,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: out
   deploy:
     needs: build
     runs-on: ubuntu-latest
