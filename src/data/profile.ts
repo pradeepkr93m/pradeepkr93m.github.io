@@ -33,9 +33,9 @@ export const profile = {
   paymentsStart: "2022-05",
   leadershipStart: "2022-05",
   about:
-    "I design payment systems and lead the payments engineering team at Datman while still writing production code. I designed and built new integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to 60M+ transactions a month. The systems I build serve 6 countries. Before fintech I built enterprise platforms at Honeywell and at Infosys for clients such as Telstra.",
+    "I design payment systems and lead the payments engineering team at Datman while still writing production code. I designed and built new integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to £60M+ in transactions a month. The systems I build serve 6 countries. Before fintech I built enterprise platforms at Honeywell and at Infosys for clients such as Telstra.",
   staticStats: [
-    { value: 60, suffix: "M+", label: "Transactions a month on new integrations" },
+    { value: 60, prefix: "£", suffix: "M+", label: "Transactions a month on new integrations" },
     { value: 96, prefix: "~", suffix: "%", label: "Success rate on new integrations" },
     { value: 50, suffix: "K+", label: "Merchant accounts on split payments" },
     { value: 6, suffix: "", label: "Payment gateways worked with" },
@@ -53,7 +53,7 @@ export const experience: Role[] = [
     summary: "Designing Datman's payment systems and leading the team that builds them, on a MERN stack hosted on AWS.",
     highlights: [
       "Lead and line-manage 5 engineers, including senior engineers, across hiring, performance reviews and delivery.",
-      "Designed and built new payment integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to 60M+ transactions a month.",
+      "Designed and built new payment integrations with Adyen, Checkout.com and Spreedly, migrated traffic from the existing Cardstream gateway, and scaled them from zero to £60M+ in transactions a month.",
       "Raised the success rate of new integrations to close to 96%.",
       "Built and optimized systems across 6 countries (UK, US, Canada, Australia, New Zealand and Ireland), improving reliability, performance and uptime, with observability through CloudWatch and Grafana.",
       "Designed the multi-gateway payment system end to end, including Stripe and Authorize.net, with fraud checks (3D Secure, Adyen and Checkout.com risk rules), Redis caching and rate limiting, and idempotent webhooks with retries.",
